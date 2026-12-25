@@ -199,8 +199,8 @@ def analyse_noise(dataset):
         # ax.set_title(f'{name} vs ACC Drop', pad=6, fontweight='bold', fontsize=8)
     fig.tight_layout(); save_fig(fig, f'Exp1_Scatter_{dataset}')
 
-class ReviewExperiment01A(unittest.TestCase):
-    def test_review_experiment_00_A(self):
+class Experiment01(unittest.TestCase):
+    def test_experiment_01(self):
         for dataset in DATASETS:
             analyse_noise(dataset)
 

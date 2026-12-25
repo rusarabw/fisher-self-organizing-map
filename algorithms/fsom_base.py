@@ -1,7 +1,7 @@
 import numpy as np
 import sys
 
-class NON_EWC_FSOM:
+class FSOM_BASE:
     """
     Non-weight Consolidating Counterpart of the FSOM Algorithm
     """
