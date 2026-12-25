@@ -4,22 +4,25 @@ from collections import defaultdict, Counter
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
-from evaluation.accuracy import evaluate_accuracy
+from evaluation.accuracy import evaluate_accuracy, label_neurons
 from evaluation.error import find_qe_te
 
-def find_r_metrices_combined(som, loader, T, beta=0.5, plot=False, out_path=None):
+def find_r_metrices_combined(som, loader, T, beta=0.5, seed=0):
     # Store the BMU weight and adjacency for each sample in each task after training that task
     baseline_info = {}  
+    label_maps = {}
     
     # Matrices to record metrics
     R_bmu = []   # R_bmu[i][j] = average BMU-weight-difference for task j after training up to task i
     R_topo = []  # R_topo[i][j] = fraction of samples that lost/gained BMU adjacency erroneously
     R = []       # R[i][j] = Accuracy
 
-    for task_id, X_task in loader.stream():
+    for task_id, X_task, y_task in loader.stream():
         print(f"Training SOM on task {task_id+1}/{T}...")
-        som.fit(X_task, epochs=5, shuffle=True)
+        som.fit(X_task, epochs=5, shuffle=True, random_state=seed + task_id)
         print(f"Training SOM completed on task {task_id+1}/{T}!")
+
+        label_maps[task_id] = label_neurons(som, X_task, y_task)
 
         # --- Compute and store baseline BMU info for this task ---
         X_test, _ = loader.test_task_data[task_id]
@@ -50,7 +53,7 @@ def find_r_metrices_combined(som, loader, T, beta=0.5, plot=False, out_path=None
             'adj': np.array(adj_j, dtype=bool)
         }
 
-        # Evaluate errors for all tasks up to task_id
+        # --- Evaluate errors for all tasks up to task_id ---
         row_bmu = []
         row_topo = []
         row = []
@@ -61,12 +64,8 @@ def find_r_metrices_combined(som, loader, T, beta=0.5, plot=False, out_path=None
             y_test_j = np.array(y_test_j)
 
             # Evaluate functional accuracy
-            acc = evaluate_accuracy(som, X_test_j, y_test_j)
+            acc = evaluate_accuracy(som, X_test_j, y_test_j, label_maps[j])
             row.append(acc)
-
-            if (plot):
-                # X, y: numpy arrays (N, d) and (N,)
-                plot_som_map(som, X_test_j, y_test_j, task_id, j, out_path=out_path, dr_method="pca")
 
             # If evaluating the current task, structural errors are 0 by definition
             if j == task_id:
@@ -89,11 +88,11 @@ def find_r_metrices_combined(som, loader, T, beta=0.5, plot=False, out_path=None
                 second_idx = np.argmin(dists)
                 w_bmu_current = weights_flat[bmu_idx]
 
-                # BMU weight-difference error for this sample (BWSE)
+                # 1. BMU weight-difference error for this sample (BWSE)
                 err = np.linalg.norm(w_bmu_current - baseline_weights[idx])
                 bmu_errors.append(err)
 
-                # Topography preservation error for this sample (TPE)
+                # 2. Topography preservation error for this sample (TPE)
                 i1, j1 = divmod(bmu_idx, som.n)
                 i2, j2 = divmod(second_idx, som.n)
                 adj_current = (abs(i1 - i2) + abs(j1 - j2) == 1)
@@ -115,30 +114,12 @@ def find_r_metrices_combined(som, loader, T, beta=0.5, plot=False, out_path=None
         R_topo.append(row_topo)
         R.append(row)
 
-    # Post-Processing: Vectorized Padding and Normalization
-    
-    # Pad matrices to full T×T with NaNs for unused entries to form lower triangular matrices
+    # --- Post-processing: pad to full T x T with NaNs above the diagonal ---
     R_bmu = np.array([np.pad(r, (0, T - len(r)), constant_values=np.nan) for r in R_bmu])
     R_topo = np.array([np.pad(r, (0, T - len(r)), constant_values=np.nan) for r in R_topo])
     R = np.array([np.pad(r, (0, T - len(r)), constant_values=np.nan) for r in R])
 
-    # Determine maximums for normalization.
-    max_bmu = np.nanmax(R_bmu) if np.nanmax(R_bmu) > 0 else 1.0
-    max_topo = np.nanmax(R_topo) if np.nanmax(R_topo) > 0 else 1.0
-    max_acc = np.nanmax(R) if np.nanmax(R) > 0 else 1.0
-
-    # Normalize the error matrices
-    R_bmu_norm = R_bmu / max_bmu
-    # R_topo_norm = R_topo / max_topo
-    # R_norm = R / max_acc
-
-    # Vectorized calculation of the SOM-CL Integrity Score (SCI)
-    R_sci = R / (1 + beta * R_bmu_norm + (1-beta) * R_topo)
-    print(R, R, max_acc)
-    print(R_bmu, R_bmu_norm, max_bmu)
-    print(R_topo, R_topo, max_topo)
-
-    return R_bmu, R_topo, R, R_sci
+    return R_bmu, R_topo, R
 
 def compute_metrics(T, R_bmu, R_topo, R, R_sil):
     AA_bmu = [np.nanmean(R_bmu[i, :i+1]) for i in range(T)]
@@ -193,10 +174,11 @@ def plot_som_map(
     task_id,
     test_task_id,
     out_path="som_map.png",
-    dr_method="pca",
+    dr_method="pca",           # 'pca' or 'tsne'
     dr_random_state=0,
     tsne_perplexity=30,
     plot_data_alpha=0.6,
+    neuron_edge_color="k",
     neuron_edge_width=0.5,
     neuron_marker="o",
     neuron_base_size=80,

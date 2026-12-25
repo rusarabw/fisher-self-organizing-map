@@ -1,14 +1,16 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
 import copy
 from scipy import stats
 
-# HELPER: Per-sample BWSE and TPE given a perturbed SOM and frozen baseline
-def _compute_bwse_tpe_acc(som_perturbed, X_test, y_test, baseline_bmu_weights, baseline_adj, evaluate_accuracy_fn):
+def _compute_bwse_tpe_acc(som_perturbed, X_test, y_test,
+                           baseline_bmu_weights, baseline_adj,
+                           evaluate_accuracy_fn):
     """
     For every sample in X_test, compare the current SOM state against the
     baseline (recorded right after training on task 1) and compute:
-      - Per-sample BWSE  : ||w_bmu_baseline  -  w_bmu_current||
+      - Per-sample BWSE  : ||w_bmu_baseline  –  w_bmu_current||
       - Per-sample TPE   : 1 if BMU/2nd-BMU adjacency changed, else 0
       - Classification accuracy using majority-vote labels
     """
@@ -25,11 +27,11 @@ def _compute_bwse_tpe_acc(som_perturbed, X_test, y_test, baseline_bmu_weights, b
         dists_copy[bmu_idx] = np.inf
         second_idx = np.argmin(dists_copy)
 
-        # BWSE
+        # ── BWSE ──────────────────────────────────────────────────────────────
         w_current = weights_flat[bmu_idx]
         bwse_vals.append(np.linalg.norm(w_current - baseline_bmu_weights[idx]))
 
-        # TPE
+        # ── TPE ───────────────────────────────────────────────────────────────
         i1, j1 = divmod(bmu_idx, n)
         i2, j2 = divmod(second_idx, n)
         adj_current = (abs(i1 - i2) + abs(j1 - j2) == 1)
@@ -39,22 +41,22 @@ def _compute_bwse_tpe_acc(som_perturbed, X_test, y_test, baseline_bmu_weights, b
 
     return np.mean(bwse_vals), np.mean(tpe_vals), acc
 
-# Train on task 1, record baseline, return a clean copy of the SOM
+
 def train_task1_and_record_baseline(som, loader, epochs=5):
     """
     Trains `som` on the first task only, then records:
-      - baseline_bmu_weights  : weight vector of each sample's BMU  (N * dim)
-      - baseline_adj          : bool array  - was BMU adjacent to 2nd-BMU?  (N,)
+      - baseline_bmu_weights  : weight vector of each sample's BMU  (N × dim)
+      - baseline_adj          : bool array  – was BMU adjacent to 2nd-BMU?  (N,)
       - X_test_t1, y_test_t1  : test split for task 1
 
     Returns
     -------
     som_trained       : the SOM after training on task 1
     baseline_info     : dict with keys 'weights', 'adj'
-    X_test_t1         : np.ndarray  (N * dim)
+    X_test_t1         : np.ndarray  (N × dim)
     y_test_t1         : np.ndarray  (N,)
     """
-    # Train on task 1
+    # ── Train on task 1 ───────────────────────────────────────────────────────
     task_id = 0
     for tid, X_task in loader.stream():
         print(f"Training SOM on task {tid + 1} ...")
@@ -62,12 +64,12 @@ def train_task1_and_record_baseline(som, loader, epochs=5):
         if tid == task_id:
             break
 
-    # Record test split
+    # ── Record test split ─────────────────────────────────────────────────────
     X_test_list, y_test_list = loader.test_task_data[task_id]
     X_test_t1 = np.stack(X_test_list)
     y_test_t1 = np.array(y_test_list)
 
-    # Record per-sample baseline BMU info
+    # ── Record per-sample baseline BMU info ───────────────────────────────────
     weights_flat = som.weights.reshape(-1, som.dim)
     n = som.n
 
@@ -94,8 +96,12 @@ def train_task1_and_record_baseline(som, loader, epochs=5):
     print("Baseline recorded.")
     return som, baseline_info, X_test_t1, y_test_t1
 
-# Perturbation sweep
-def run_controlled_forgetting_experiment(som_trained, baseline_info, X_test_t1, y_test_t1, evaluate_accuracy_fn, epsilons=None, n_repeats=5, random_seed=42):
+def run_controlled_forgetting_experiment(som_trained, baseline_info,
+                                          X_test_t1, y_test_t1,
+                                          evaluate_accuracy_fn,
+                                          epsilons=None,
+                                          n_repeats=5,
+                                          random_seed=42):
     """
     Injects synthetic Gaussian noise of increasing magnitude ε into the
     trained SOM's weight matrix and measures BWSE, TPE, and ACC at each level.
@@ -107,14 +113,15 @@ def run_controlled_forgetting_experiment(som_trained, baseline_info, X_test_t1, 
     som_trained          : trained SOM (after task 1)
     baseline_info        : dict returned by train_task1_and_record_baseline()
     X_test_t1, y_test_t1 : task-1 test split
-    evaluate_accuracy_fn : callable(som, X, y) → float  (0-100 or 0-1, consistent)
+    evaluate_accuracy_fn : callable(som, X, y) → float  (0–100 or 0–1, consistent)
     epsilons             : list of noise std-devs to sweep (default 0→10)
     n_repeats            : number of random noise realisations per ε (for error bars)
     random_seed          : base seed for reproducibility
 
     Returns
     -------
-    results : dict with keys 'epsilons', 'bwse', 'tpe', 'acc', each containing arrays of shape (len(epsilons), n_repeats)
+    results : dict with keys 'epsilons', 'bwse', 'tpe', 'acc',
+              each containing arrays of shape (len(epsilons), n_repeats)
     """
     if epsilons is None:
         epsilons = [0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 7.5, 10.0]
@@ -136,7 +143,9 @@ def run_controlled_forgetting_experiment(som_trained, baseline_info, X_test_t1, 
                 # Identity: baseline = current, all errors must be 0
                 noise = np.zeros_like(original_weights)
             else:
-                noise = rng.normal(loc=0.0, scale=eps, size=original_weights.shape)
+                noise = rng.normal(loc=0.0,
+                                   scale=eps,
+                                   size=original_weights.shape)
 
             som_perturbed.weights = original_weights + noise
 
@@ -166,17 +175,16 @@ def run_controlled_forgetting_experiment(som_trained, baseline_info, X_test_t1, 
     }
     return results
 
-# Plot + correlation table
 def plot_and_report_metric_validation(results, dataset_name="Dataset",
                                        save_path=None):
     """
     Produces:
-      Figure A - line plots (mean ± std) of BWSE, TPE, and ACC vs ε,
+      Figure A – line plots (mean ± std) of BWSE, TPE, and ACC vs ε,
                  all normalised to [0, 1] on a shared axis to check
                  they rise together.
-      Figure B - three scatter plots: BWSE vs ACC-drop, TPE vs ACC-drop,
+      Figure B – three scatter plots: BWSE vs ACC-drop, TPE vs ACC-drop,
                  BWSE vs TPE.
-      Console  - Pearson, Spearman, and p-values for each metric pair.
+      Console   – Pearson r, Spearman ρ, and p-values for each metric pair.
     """
     epsilons = results['epsilons']
     bwse_mean = results['bwse'].mean(axis=1)
@@ -199,12 +207,13 @@ def plot_and_report_metric_validation(results, dataset_name="Dataset",
     tpe_n  = _norm(tpe_mean)
     drop_n = _norm(acc_drop)   # acc degradation (↑ = more forgetting)
 
-    # Colour scheme
+    # ─── Colour scheme ────────────────────────────────────────────────────────
     C_BWSE = "#185FA5"   # blue
     C_TPE  = "#D85A30"   # coral
     C_ACC  = "#1D9E75"   # teal
+    C_ERR  = 0.25        # alpha for shaded error bands
 
-    # Figure A: normalised overlay
+    # ─── Figure A: normalised overlay ─────────────────────────────────────────
     fig_a, ax = plt.subplots(figsize=(8, 4.5))
 
     ax.plot(epsilons, bwse_n, 'o-', color=C_BWSE, lw=2,   label='BWSE (norm.)')
@@ -221,9 +230,10 @@ def plot_and_report_metric_validation(results, dataset_name="Dataset",
     fig_a.tight_layout()
 
     if save_path:
-        fig_a.savefig(save_path.replace('.png', '_overlay.png'), dpi=150, bbox_inches='tight')
+        fig_a.savefig(save_path.replace('.png', '_overlay.png'),
+                      dpi=150, bbox_inches='tight')
 
-    # Figure B: scatter + regression
+    # ─── Figure B: scatter + regression ───────────────────────────────────────
     fig_b, axes = plt.subplots(1, 3, figsize=(13, 4))
     pairs = [
         (bwse_mean, acc_drop, 'BWSE', 'ACC drop', C_BWSE, C_ACC),
@@ -242,11 +252,12 @@ def plot_and_report_metric_validation(results, dataset_name="Dataset",
     fig_b.tight_layout()
 
     if save_path:
-        fig_b.savefig(save_path.replace('.png', '_scatter.png'), dpi=150, bbox_inches='tight')
+        fig_b.savefig(save_path.replace('.png', '_scatter.png'),
+                      dpi=150, bbox_inches='tight')
 
     plt.show()
 
-    # Correlation table (console + return)
+    # ─── Correlation table (console + return) ─────────────────────────────────
     metric_pairs = [
         ('BWSE',  'ACC degradation', bwse_mean,  acc_drop),
         ('TPE',   'ACC degradation', tpe_mean,   acc_drop),
@@ -276,7 +287,7 @@ def plot_and_report_metric_validation(results, dataset_name="Dataset",
         })
     print('─' * 72)
 
-    # Boundary-condition sanity check
+    # ─── Boundary-condition sanity check ─────────────────────────────────────
     print("\nBoundary condition check (ε = 0.0):")
     idx_zero = np.argmin(np.abs(results['epsilons']))
     print(f"  BWSE at ε=0: {results['bwse'][idx_zero].mean():.6f}  (expect ≈ 0)")
@@ -285,8 +296,13 @@ def plot_and_report_metric_validation(results, dataset_name="Dataset",
 
     return table_rows
 
-# run the full experiment in one call
-def run_experiment1(som, loader, evaluate_accuracy_fn, dataset_name="Dataset", epsilons=None, n_repeats=5, epochs=5, random_seed=42, save_path=None):
+def run_experiment1(som, loader, evaluate_accuracy_fn,
+                    dataset_name="Dataset",
+                    epsilons=None,
+                    n_repeats=5,
+                    epochs=5,
+                    random_seed=42,
+                    save_path=None):
     """
     End-to-end runner for Experiment 1.
 
@@ -323,11 +339,11 @@ def run_experiment1(som, loader, evaluate_accuracy_fn, dataset_name="Dataset", e
     print(f" Experiment 1: Metric Validation — {dataset_name}")
     print(f"{'='*60}\n")
 
-    # Train on task 1 only and capture the baseline
+    # Step 1 ─ Train on task 1 only and capture the baseline
     som_trained, baseline_info, X_test_t1, y_test_t1 = \
         train_task1_and_record_baseline(som, loader, epochs=epochs)
 
-    # Sweep perturbation levels
+    # Step 2 ─ Sweep perturbation levels
     print("\nRunning perturbation sweep ...")
     results = run_controlled_forgetting_experiment(
         som_trained          = som_trained,
@@ -340,7 +356,7 @@ def run_experiment1(som, loader, evaluate_accuracy_fn, dataset_name="Dataset", e
         random_seed          = random_seed,
     )
 
-    # Plot and print the correlation table
+    # Step 3 ─ Plot and print the correlation table
     print("\nGenerating plots and correlation table ...")
     table_rows = plot_and_report_metric_validation(
         results      = results,
