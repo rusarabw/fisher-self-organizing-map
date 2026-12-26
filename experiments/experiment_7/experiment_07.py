@@ -31,8 +31,8 @@ class Experiment07(unittest.TestCase):
         fig.suptitle('Performance Metrics FSOM vs FSOM_BASE on Split CIFAR-100', fontsize=12)
 
         # Average Incremental BMU Weight Shift Error
-        axes[0, 0].plot(tasks, AIA_fsom_base_bmu, marker='o', color='blue', label='NON-EWC')
-        axes[0, 0].plot(tasks, AIA_fsom_bmu, marker='x', color='red', label='EWC (λ=0.5)')
+        axes[0, 0].plot(tasks, AIA_fsom_base_bmu, marker='o', color='blue', label='FSOM-Base')
+        axes[0, 0].plot(tasks, AIA_fsom_bmu, marker='x', color='red', label='FSOM')
         axes[0, 0].set_title('Average Incremental BMU Weight Shift Error')
         axes[0, 0].set_xlabel('Task')
         axes[0, 0].set_ylabel('BMU Weight Shift Error')
@@ -40,8 +40,8 @@ class Experiment07(unittest.TestCase):
         axes[0, 0].legend()
 
         # Average Incremental Topographic Preservation Error
-        axes[0, 1].plot(tasks, AIA_fsom_base_topo, marker='o', color='blue', label='NON-EWC')
-        axes[0, 1].plot(tasks, AIA_fsom_topo, marker='x', color='red', label='EWC (λ=0.5)')
+        axes[0, 1].plot(tasks, AIA_fsom_base_topo, marker='o', color='blue', label='FSOM-Base')
+        axes[0, 1].plot(tasks, AIA_fsom_topo, marker='x', color='red', label='FSOM')
         axes[0, 1].set_title('Average Incremental Topography Preservation Error')
         axes[0, 1].set_xlabel('Task')
         axes[0, 1].set_ylabel('Topography Preservation Error')
@@ -49,8 +49,8 @@ class Experiment07(unittest.TestCase):
         axes[0, 1].legend()
 
         # Average Incremental Accuracy
-        axes[1, 0].plot(tasks, AIA_fsom_base, marker='o', color='blue', label='NON-EWC')
-        axes[1, 0].plot(tasks, AIA_fsom, marker='x', color='red', label='EWC (λ=0.5)')
+        axes[1, 0].plot(tasks, AIA_fsom_base, marker='o', color='blue', label='FSOM-Base')
+        axes[1, 0].plot(tasks, AIA_fsom, marker='x', color='red', label='FSOM')
         axes[1, 0].set_title('Average Incremental Accuracy (AIA)')
         axes[1, 0].set_xlabel('Task')
         axes[1, 0].set_ylabel('AIA (%)')
@@ -58,8 +58,8 @@ class Experiment07(unittest.TestCase):
         axes[1, 0].legend()
 
         # Average Incremental Combined Metric
-        axes[1, 1].plot(tasks, AIA_fsom_base_comb, marker='o', color='blue', label='NON-EWC')
-        axes[1, 1].plot(tasks, AIA_fsom_comb, marker='x', color='red', label='EWC (λ=0.5)')
+        axes[1, 1].plot(tasks, AIA_fsom_base_comb, marker='o', color='blue', label='FSOM-Base')
+        axes[1, 1].plot(tasks, AIA_fsom_comb, marker='x', color='red', label='FSOM')
         axes[1, 1].set_title('Average Incremental Combined Metric')
         axes[1, 1].set_xlabel('Task')
         axes[1, 1].set_ylabel('Combined Metric')
