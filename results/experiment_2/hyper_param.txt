@@ -1,0 +1,72 @@
+[trial   0] val AIA 0.6638 | best 0.6638 (trial 0) | {'learning_rate': 0.2, 'lam_rel': 0.1, 'fisher_sigma': 5.0}                                                            
+[trial   1] val AIA 0.6617 | best 0.6638 (trial 0) | {'learning_rate': 0.2588, 'lam_rel': 0.3499, 'fisher_sigma': 6.0276}                                                   
+[trial   2] val AIA pruned | best 0.6638 (trial 0) | {'learning_rate': 0.2558, 'lam_rel': 0.0619, 'fisher_sigma': 6.4589}                                                   
+[trial   3] val AIA pruned | best 0.6638 (trial 0) | {'learning_rate': 0.1855, 'lam_rel': 0.999, 'fisher_sigma': 9.6366}                                                    
+[trial   4] val AIA pruned | best 0.6638 (trial 0) | {'learning_rate': 0.1577, 'lam_rel': 0.5514, 'fisher_sigma': 5.2889}                                                   
+[trial   5] val AIA 0.6988 | best 0.6988 (trial 5) | {'learning_rate': 0.2742, 'lam_rel': 1.2213, 'fisher_sigma': 0.7104}                                                   
+[trial   6] val AIA pruned | best 0.6988 (trial 5) | {'learning_rate': 0.0649, 'lam_rel': 0.0056, 'fisher_sigma': 8.3262}                                                   
+[trial   7] val AIA pruned | best 0.6988 (trial 5) | {'learning_rate': 0.5145, 'lam_rel': 0.8778, 'fisher_sigma': 9.7862}                                                   
+[trial   8] val AIA pruned | best 0.6988 (trial 5) | {'learning_rate': 0.5479, 'lam_rel': 0.0775, 'fisher_sigma': 7.8053}                                                   
+[trial   9] val AIA 0.6738 | best 0.6988 (trial 5) | {'learning_rate': 0.0713, 'lam_rel': 0.2238, 'fisher_sigma': 1.4335}                                                   
+[trial  10] val AIA pruned | best 0.6988 (trial 5) | {'learning_rate': 0.3626, 'lam_rel': 0.0092, 'fisher_sigma': 0.645}                                                    
+[trial  11] val AIA pruned | best 0.6988 (trial 5) | {'learning_rate': 0.0983, 'lam_rel': 1.1542, 'fisher_sigma': 0.5286}                                                   
+[trial  12] val AIA 0.7032 | best 0.7032 (trial 12) | {'learning_rate': 0.8307, 'lam_rel': 1.6253, 'fisher_sigma': 0.8357}                                                  
+[trial  13] val AIA pruned | best 0.7032 (trial 12) | {'learning_rate': 0.6974, 'lam_rel': 1.192, 'fisher_sigma': 1.0468}                                                   
+[trial  14] val AIA pruned | best 0.7032 (trial 12) | {'learning_rate': 0.9508, 'lam_rel': 0.1563, 'fisher_sigma': 1.1562}                                                  
+[trial  15] val AIA pruned | best 0.7032 (trial 12) | {'learning_rate': 0.1756, 'lam_rel': 1.0196, 'fisher_sigma': 2.925}                                                   
+[trial  16] val AIA pruned | best 0.7032 (trial 12) | {'learning_rate': 0.366, 'lam_rel': 1.6689, 'fisher_sigma': 2.8077}                                                   
+[trial  17] val AIA 0.7151 | best 0.7151 (trial 17) | {'learning_rate': 0.1875, 'lam_rel': 0.3982, 'fisher_sigma': 0.2585}                                                  
+[trial  18] val AIA pruned | best 0.7151 (trial 17) | {'learning_rate': 0.0529, 'lam_rel': 1.275, 'fisher_sigma': 3.7685}                                                   
+[trial  19] val AIA pruned | best 0.7151 (trial 17) | {'learning_rate': 0.3823, 'lam_rel': 0.3617, 'fisher_sigma': 3.4284}                                                  
+[trial  20] val AIA 0.6513 | best 0.7151 (trial 17) | {'learning_rate': 0.7518, 'lam_rel': 1.7122, 'fisher_sigma': 2.9062}                                                  
+[trial  21] val AIA pruned | best 0.7151 (trial 17) | {'learning_rate': 0.2562, 'lam_rel': 0.2139, 'fisher_sigma': 1.8412}                                                  
+[trial  22] val AIA pruned | best 0.7151 (trial 17) | {'learning_rate': 0.1139, 'lam_rel': 0.7827, 'fisher_sigma': 2.2942}                                                  
+[trial  23] val AIA 0.7158 | best 0.7158 (trial 23) | {'learning_rate': 0.1402, 'lam_rel': 0.4803, 'fisher_sigma': 0.0594}                                                  
+[trial  24] val AIA 0.7151 | best 0.7158 (trial 23) | {'learning_rate': 0.1243, 'lam_rel': 0.2021, 'fisher_sigma': 0.2324}                                                  
+[trial  25] val AIA pruned | best 0.7158 (trial 23) | {'learning_rate': 0.1428, 'lam_rel': 0.06, 'fisher_sigma': 1.4733}                                                    
+[trial  26] val AIA 0.7170 | best 0.7170 (trial 26) | {'learning_rate': 0.2162, 'lam_rel': 0.6729, 'fisher_sigma': 0.1903}                                                  
+[trial  27] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.0948, 'lam_rel': 0.2776, 'fisher_sigma': 3.7417}                                                  
+[trial  28] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.2217, 'lam_rel': 0.489, 'fisher_sigma': 1.8818}                                                   
+[trial  29] val AIA 0.7070 | best 0.7170 (trial 26) | {'learning_rate': 0.2034, 'lam_rel': 0.2289, 'fisher_sigma': 0.4902}                                                  
+[trial  30] val AIA 0.7146 | best 0.7170 (trial 26) | {'learning_rate': 0.1957, 'lam_rel': 0.5951, 'fisher_sigma': 0.3501}                                                  
+[trial  31] val AIA 0.7134 | best 0.7170 (trial 26) | {'learning_rate': 0.1036, 'lam_rel': 0.173, 'fisher_sigma': 0.1788}                                                   
+[trial  32] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.0732, 'lam_rel': 0.4338, 'fisher_sigma': 0.7511}                                                  
+[trial  33] val AIA 0.7128 | best 0.7170 (trial 26) | {'learning_rate': 0.1481, 'lam_rel': 0.3483, 'fisher_sigma': 0.1558}                                                  
+[trial  34] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.1175, 'lam_rel': 0.6387, 'fisher_sigma': 0.0021}                                                  
+[trial  35] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.1597, 'lam_rel': 1.2717, 'fisher_sigma': 0.0126}                                                  
+[trial  36] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.3329, 'lam_rel': 0.5925, 'fisher_sigma': 1.4297}                                                  
+[trial  37] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.2391, 'lam_rel': 1.8796, 'fisher_sigma': 2.4906}                                                  
+[trial  38] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.1595, 'lam_rel': 0.1405, 'fisher_sigma': 0.1573}                                                  
+[trial  39] val AIA pruned | best 0.7170 (trial 26) | {'learning_rate': 0.0915, 'lam_rel': 0.3234, 'fisher_sigma': 2.2344}                                                  
+Best trial: 26. Best value: 0.716991: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 40/40 [24:33:32<00:00, 2210.32s/it]
+{
+  "method": "fsom",
+  "best_val_aia": 0.7169909656084655,
+  "raw": {
+    "learning_rate": 0.21615216589736996,
+    "lam_rel": 0.672928262302527,
+    "fisher_sigma": 0.19033408210752628
+  },
+  "decoded": {
+    "learning_rate": 0.21615216589736996,
+    "lam_rel": 0.672928262302527,
+    "fisher_sigma": 0.19033408210752628,
+    "ewc_lambda": 3.113215449444242
+  },
+  "n_trials": 40,
+  "tune_seeds": [
+    100,
+    101,
+    102
+  ],
+  "val_frac": 0.2,
+  "epochs": 5
+}
+
+fsom test evaluation: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20/20 [11:18:21<00:00, 2035.09s/it]
+
+fsom: tuned vs default, 10 test seeds (final average incremental metric)
+acc   tuned 70.344±2.034 | default 65.825±2.082 | diff +4.519 [95% CI +3.772, +5.266] | paired t p=2.5e-07 | Wilcoxon p=0.002
+bwse  tuned 1.501±0.063 | default 1.772±0.348 | diff -0.270 [95% CI -0.514, -0.027] | paired t p=0.033 | Wilcoxon p=0.0098
+tpe   tuned 0.200±0.009 | default 0.159±0.023 | diff +0.041 [95% CI +0.023, +0.059] | paired t p=0.00052 | Wilcoxon p=0.0059
+comb  tuned 0.577±0.015 | default 0.542±0.027 | diff +0.035 [95% CI +0.021, +0.050] | paired t p=0.00038 | Wilcoxon p=0.002
