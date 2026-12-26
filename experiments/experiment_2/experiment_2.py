@@ -26,8 +26,8 @@ N_TRIALS = int(os.environ.get("N_TRIALS", 40))
 TUNE_SEEDS = (100, 101, 102)                      
 EVAL_SEEDS = range(10)
 T, EPOCHS, BETA, VAL_FRAC = 10, 5, 0.5, 0.2
-FEAT_DIR = "features\\cifar_100"
-OUT = "tuning_results"
+FEAT_DIR = "features/cifar_100"
+OUT = "results/experiment_2"
 CACHE = f"{OUT}/cache_eval"
 STORAGE = f"sqlite:///{OUT}/optuna_{METHOD}_split_cifar100.db"   # resumable
 os.makedirs(CACHE, exist_ok=True)
@@ -71,8 +71,7 @@ def build(method, raw, seed):
     if method == "fsom":
         return FSOM(m=20, n=20, dim=512, learning_rate=p["learning_rate"], seed=seed, ewc_lambda=p["ewc_lambda"], fisher_sigma=p["fisher_sigma"])
     if method == "satsom":
-        return SatSOMAdapter(m=20, n=20, dim=512, seed=seed, learning_rate=p["learning_rate"],
-                             sigma=p["sigma"], Lr=p["Lr"], Lr_sigma=p["Lr_sigma"])
+        return SatSOMAdapter(m=20, n=20, dim=512, seed=seed, learning_rate=p["learning_rate"], sigma=p["sigma"], Lr=p["Lr"], Lr_sigma=p["Lr_sigma"])
     raise ValueError(method)
 
 class ValidationLoader:

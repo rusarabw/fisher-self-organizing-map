@@ -19,9 +19,9 @@ TITLES = {"cifar100": "Split CIFAR-100", "superclass": "CIFAR-100 Superclass",
           "cub": "CUB-200-2011", "core50": "CORe50"}
 
 CACHE_A = "cache_v2_exp01A"
-MAIN_CACHE = {"cifar100": "cache_v2_sota_split_cifar100", "superclass": "cache_v2_sota_cifar100_superclass",
-              "cub": "cache_v2_sota_cub_200_2011", "core50": "cache_v2_sota_core50"}
-SAVE_DIR = r'results\experiment_1'
+MAIN_CACHE = {"cifar100": "cache_exp3_split_cifar100", "superclass": "cache_exp3_cifar100_superclass",
+              "cub": "cache_exp3_cub_200_2011", "core50": "cache_exp3_core50"}
+SAVE_DIR = r'results\\experiment_1'
 
 def make_loader(dataset, seed):
     if dataset == "cifar100":
